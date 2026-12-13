@@ -160,6 +160,26 @@ body{background:linear-gradient(145deg,#fff,#f8f9ff 58%,#f2f4ff)}
 .agenda-empty{padding:12px 0;color:var(--muted);font-size:12px}
 @media(max-width:760px){.agenda-management-grid{grid-template-columns:1fr}.agenda-entry{align-items:flex-start;flex-wrap:wrap}.agenda-entry-actions{width:100%;justify-content:flex-start;margin-left:0}.agenda-kind{font-size:9px}}
 
+
+/* ===== Vida 2026 (dashboard estilo Notion) ===== */
+.vida2026{margin:6px 0 22px}
+.vida-quote{background:#E8EEFC;border-left:4px solid #5B5FF0;border-radius:6px;padding:16px 20px;font-size:17px;line-height:1.55;color:#23264d;font-style:italic;margin-bottom:22px}
+.vida-cols{display:grid;grid-template-columns:37.5fr 62.5fr;gap:28px;align-items:start}
+.vida-cols-bottom{display:grid;grid-template-columns:56.25fr 43.75fr;gap:28px;align-items:start;margin-top:26px}
+.vida-sec{font-size:12px;font-weight:850;letter-spacing:1.6px;text-align:center;background:#F1F1F4;color:#3c3f55;border-radius:6px;padding:8px 6px;margin:0 0 10px}
+.vida-sec.callout{text-align:left;font-size:15px;letter-spacing:0;background:#F1F1F4;padding:12px 14px}
+.vida-link{display:block;width:100%;text-align:left;border:0;background:#EFEEFF;color:#2b2e4a;font-weight:700;font-size:15px;border-radius:6px;padding:13px 14px;margin:0 0 8px;cursor:pointer;transition:.15s}
+.vida-link:hover{background:#E2DEFF;transform:translateY(-1px)}
+.vida-link small{display:block;font-weight:500;color:#6E7186;font-size:12px;margin-top:2px}
+.vida-hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.vida-card{background:#F3F0FF;border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.vida-card h3{margin:0 0 10px;font-size:17px;color:#23264d}
+.vida-card p,.vida-card li{font-size:14px;line-height:1.6;color:#33364f}
+.vida-card ul{margin:0;padding-left:20px}
+.vida-card button.vida-open{border:0;background:#5B5FF0;color:#fff;font-weight:750;font-size:13px;border-radius:10px;padding:9px 14px;margin-top:12px;cursor:pointer}
+.vida-weekline{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-bottom:8px;font-size:14px;color:#33364f;width:100%;text-align:left;cursor:pointer}
+.vida-weekline b{color:#4549df}
+@media(max-width:760px){.vida-cols,.vida-cols-bottom{grid-template-columns:1fr;gap:18px}.vida-quote{font-size:15px}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5B5FF0">
@@ -187,6 +207,55 @@ if ('serviceWorker' in navigator) {
           <h2 id="homeHello">Oi, seja bem-vindo(a).</h2>
           <p id="homeGreeting">Hoje é o começo de mais um passo.</p>
           <div class="home-cycle-line"><span class="cycle-chip" id="homeCycleChip">Ciclo 1 · Semana 1 de 12</span><span class="home-year" id="homeYearWindow"></span></div>
+        </div>
+        
+        <!-- ===== Vida 2026: dashboard estilo Notion (navega para as telas existentes) ===== -->
+        <div class="vida2026" id="vida2026">
+          <div class="vida-quote">“Nós somos o que fazemos repetidamente. A excelência, portanto, não é um ato, mas um hábito.”</div>
+          <div class="vida-cols">
+            <div>
+              <p class="vida-sec">CRESCIMENTO</p>
+              <button type="button" class="vida-link" data-go="yearGoals">Metas 2026<small>Minhas metas anuais</small></button>
+              <button type="button" class="vida-link" data-go="yearGoals">Finanças pessoais<small>Meta financeira do ano</small></button>
+              <button type="button" class="vida-link" data-go="actions">Leituras<small>Minha rotina e minhas ações</small></button>
+              <button type="button" class="vida-link" data-go="actions">Exames e Consultas<small>Meus compromissos</small></button>
+              <hr class="vida-hr">
+              <p class="vida-sec">LONGO PRAZO</p>
+              <button type="button" class="vida-link" data-go="cycles">⎮ Junho - Setembro<small>Meus ciclos de 12 semanas</small></button>
+              <button type="button" class="vida-link" data-go="cycles">⎮ Novembro - Dezembro<small>Meus ciclos de 12 semanas</small></button>
+            </div>
+            <div>
+              <p class="vida-sec callout">Minha Semana</p>
+              <div id="vidaWeekSummary"></div>
+              <button type="button" class="vida-weekline" data-vida-scroll="weekCalendar"><span>Ver minha semana completa, dia a dia</span><b>abrir ↓</b></button>
+              <hr class="vida-hr">
+              <p class="vida-sec callout">Visão Geral do mês</p>
+              <div id="vidaMonthSummary"></div>
+              <button type="button" class="vida-weekline" data-vida-scroll="homeGoals"><span>Ver minha evolução e minhas estrelas</span><b>abrir ↓</b></button>
+            </div>
+          </div>
+          <div class="vida-cols-bottom">
+            <div class="vida-card">
+              <h3>🎯 Minha visão de 3 anos</h3>
+              <p><b>🏃‍♀️ Físico e saúde:</b> atividade física leve e possível, caminhadas, depois academia; alimentação saudável, açúcar sem controlar minhas escolhas.</p>
+              <p><b>💍 Pessoal e família:</b> casamento organizado com tranquilidade, estabilidade, casa própria, presentear minha família.</p>
+              <p><b>💼 Profissional:</b> trabalho flexível e bem remunerado, renda pela internet ou um bom concurso, trabalhando de casa.</p>
+              <p><b>💰 Financeiro:</b> controle e estabilidade; dinheiro como ferramenta de liberdade, não de ansiedade.</p>
+              <button type="button" class="vida-open" data-go="yearGoals">Ver minhas metas</button>
+            </div>
+            <div>
+              <div class="vida-card">
+                <h3>🎯 Minhas metas de 1 ANO</h3>
+                <div id="vidaYearGoals"><p>Construir renda com a internet do zero, com potencial de se tornar minha renda principal.</p></div>
+                <button type="button" class="vida-open" data-go="yearGoals">Abrir minhas metas</button>
+              </div>
+              <div class="vida-card">
+                <h3>🎯 Minhas metas de 12 semanas</h3>
+                <div id="vidaCycleGoals"><ul><li>Ter o projeto de internet escolhido e ativo</li><li>Ter perfil criado, publicado e otimizado</li><li>Ter uma estrutura mínima para o projeto</li><li>Realizar 1 venda</li><li>Ter registro dos testes realizados</li></ul></div>
+                <button type="button" class="vida-open" data-go="cyclePlan">Abrir meu plano</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="dashboard-grid dashboard-single">
           <div class="stack">
@@ -826,6 +895,45 @@ function installV9UI(){
 
 installV8UI();
 pageGoHandlers();wire();installV9UI();selectedDate=inCycle(today())?today():cycleStart();viewWeek=cycleWeek(selectedDate);renderAll();if(!data.profile.setupCompleted)startOnboarding();checkMotivationSchedule();setInterval(checkMotivationSchedule,15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkMotivationSchedule()});
+})();
+</script>
+
+<script>
+/* Vida 2026: somente leitura dos dados ja salvos pelo app; nao altera localStorage nem funcoes existentes. */
+(function(){
+  function escV(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function loadV(){try{var raw=localStorage.getItem('meuProximoEuV9')||localStorage.getItem('meuProximoEuV8')||localStorage.getItem('dozeSemanasPersonalV3');return raw?JSON.parse(raw):null}catch(e){return null}}
+  function fmtV(s){try{var p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2],12).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return s}}
+  function renderVida(){
+    var d=loadV(); if(!d) return;
+    var yg=document.getElementById('vidaYearGoals');
+    if(yg && Array.isArray(d.annualGoals) && d.annualGoals.length){
+      yg.innerHTML='<ul>'+d.annualGoals.map(function(g){return '<li>'+escV(g.title)+'</li>'}).join('')+'</ul>';
+    }
+    var cg=document.getElementById('vidaCycleGoals');
+    var goals=(d.cycle&&Array.isArray(d.cycle.goals))?d.cycle.goals:[];
+    if(cg && goals.length){
+      cg.innerHTML='<ul>'+goals.map(function(g){
+        var items=Array.isArray(g.contentItems)?g.contentItems.filter(Boolean):[];
+        return '<li><b>'+escV(g.title)+'</b>'+(items.length?'<ul>'+items.map(function(i){return '<li>'+escV(typeof i==='string'?i:(i.title||i.text||''))+'</li>'}).join('')+'</ul>':'')+'</li>';
+      }).join('')+'</ul>';
+    }
+    var wk=document.getElementById('vidaWeekSummary');
+    if(wk && d.cycle && d.cycle.startDate){
+      var start=new Date(d.cycle.startDate+'T12:00:00'), now=new Date();
+      var week=Math.max(1,Math.min(12,Math.floor((now-start)/604800000)+1));
+      var end=new Date(start.getTime()+83*86400000);
+      wk.innerHTML='<div class="vida-weekline"><span>'+escV(d.cycle.title||'Ciclo atual')+'</span><b>Semana '+week+' de 12</b></div>';
+      var mo=document.getElementById('vidaMonthSummary');
+      if(mo){mo.innerHTML='<div class="vida-weekline"><span>Ciclo de '+fmtV(d.cycle.startDate)+' a '+fmtV(end.toISOString().slice(0,10))+'</span><b>'+goals.length+' etapa(s)</b></div>';}
+    }
+  }
+  document.querySelectorAll('[data-vida-scroll]').forEach(function(b){
+    b.addEventListener('click',function(){var el=document.getElementById(b.dataset.vidaScroll);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
+  });
+  renderVida();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')renderVida()});
+  setInterval(renderVida,5000);
 })();
 </script>
 </body>
