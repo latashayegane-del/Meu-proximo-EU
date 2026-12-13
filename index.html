@@ -179,10 +179,10 @@ body{background:linear-gradient(145deg,#fff,#f8f9ff 58%,#f2f4ff)}
     <main class="main">
       <section class="page active" id="page-home">
         <div class="home-intro">
-          <div class="eyebrow">SEU ESPAÇO PESSOAL</div>
-          <h2 id="homeHello">Oi, seja bem-vindo(a).</h2>
+          
+          <h2 id="homeHello">Já viu o que tem planejado pra hoje?</h2>
           <p id="homeGreeting">Hoje é o começo de mais um passo.</p>
-          <div class="home-cycle-line"><span class="cycle-chip" id="homeCycleChip">Ciclo 1 · Semana 1 de 12</span><span class="home-year" id="homeYearWindow"></span></div>
+          <div class="home-cycle-line"><span class="cycle-chip" id="homeCycleChip">Ciclo 1 · Semana 1 de 12</span><span class="home-year" id="homeYearWindow" style="display:none"></span></div>
         </div>
         <div class="dashboard-grid dashboard-single">
           <div class="stack">
@@ -193,7 +193,7 @@ body{background:linear-gradient(145deg,#fff,#f8f9ff 58%,#f2f4ff)}
             </section>
             <section class="panel home-panel">
               <div class="week-head"><div class="day-title"><div class="day-icon">▦</div><div><h3>Minha semana</h3><p id="weekDateLabel">Seus sete dias</p></div></div><div class="calendar-nav"><button type="button" id="prevWeek" aria-label="Semana anterior">‹</button><strong id="weekNumberLabel">SEMANA 1</strong><button type="button" id="nextWeek" aria-label="Próxima semana">›</button></div></div>
-              <p class="tiny" style="margin:0 0 10px">Toque em um dia para ver o que está planejado. Você pode registrar a execução hoje ou ontem.</p>
+              
               <div id="weekCalendar" class="week-calendar"></div><div id="weekPlanLockHost" class="week-lock-host"></div>
               <div id="weekSelectedDetail" class="week-selected-detail"></div>
             </section>
@@ -212,8 +212,8 @@ body{background:linear-gradient(145deg,#fff,#f8f9ff 58%,#f2f4ff)}
       </section>
 
       <section class="page" id="page-yearGoals">
-        <div class="pagehead"><div><div class="eyebrow">DIREÇÃO DO ANO</div><h2>Minhas metas</h2><p>Escolha até três resultados grandes, em diferentes áreas da sua vida. Cada ciclo será uma etapa do caminho até essas conquistas.</p></div><button class="btn" id="addYearGoalBtn">＋ Nova meta anual</button></div>
-        <div class="note" style="margin-bottom:13px"><b>Meta anual ≠ meta do ciclo.</b> A meta anual descreve a conquista maior que você deseja alcançar. Em cada ciclo, você define uma etapa coerente com essa meta e a divide em marcos semanais e pequenas ações. Metas financeiras podem ter valor e moeda; nas demais áreas, você descreve o resultado desejado sem campos de dinheiro.</div>
+        <div class="pagehead"><div><h2>Minhas metas</h2><p>Até três metas grandes do ano. Toque numa meta para ver os ciclos.</p></div><button class="btn" id="addYearGoalBtn">＋ Nova meta anual</button></div>
+        <div class="note" style="margin-bottom:13px"><b>Meta anual</b> é a conquista do ano. <b>Meta do ciclo</b> é o passo de 12 semanas para chegar nela.</div>
         <div id="yearGoalList" class="goalgrid"></div>
       </section>
 
@@ -228,7 +228,7 @@ body{background:linear-gradient(145deg,#fff,#f8f9ff 58%,#f2f4ff)}
       <section class="page" id="page-cyclePlan">
         <div class="pagehead"><div><div class="eyebrow">DO GRANDE AO POSSÍVEL</div><h2>Meu plano</h2><p>Transforme cada meta anual em uma etapa possível para estas 12 semanas. Metas financeiras podem ser divididas em valores; nas demais áreas, organize marcos e entregas semanais.</p></div><button class="btn" id="addCycleGoalBtn">＋ Meta deste ciclo</button></div>
         <div class="note" style="margin-bottom:13px">Cada etapa pertence a uma meta anual. Escolha se vai medir quantidade, organizar uma lista de conteúdos/tarefas ou acompanhar uma frequência semanal. Só a semana atual fica aberta para registrar; as outras permanecem recolhidas. Frequências podem ser programadas com dias e horários para aparecerem diretamente no checklist diário.</div>
-        <div class="plan-subnav"><button type="button" data-go="cycles">▦ Meus ciclos</button><button type="button" data-go="actions">✓ Minha rotina e minhas ações</button><button type="button" data-go="reviews">✎ Revisão semanal</button></div>
+        <div class="plan-subnav"><button type="button" data-spec-go="specPlans">Plano de ação</button><button type="button" data-spec-go="specTasks">Tarefas</button><button type="button" data-go="cycles">▦ Meus ciclos</button><button type="button" data-go="actions">✓ Minha rotina e minhas ações</button><button type="button" data-go="reviews">✎ Revisão semanal</button></div>
         <section class="panel plan-year-panel"><div class="panelhead"><h3>Meu ano de planejamento</h3><span>Até quatro ciclos completos de 12 semanas</span></div><p id="annualWindowLabel" class="tiny"></p><div id="annualCycleSchedule"></div></section>
         <div id="cycleGoalList"></div>
       </section>
@@ -273,7 +273,7 @@ body{background:linear-gradient(145deg,#fff,#f8f9ff 58%,#f2f4ff)}
       <button class="active" data-page="home"><span class="ico">⌂</span><span>Minha vida</span></button>
       <button data-page="yearGoals"><span class="ico">◎</span><span>Minhas metas</span></button>
       <button data-page="cyclePlan"><span class="ico">▦</span><span>Meu plano</span></button>
-      <button data-page="trophies"><span class="ico">♜</span><span>Meus troféus</span></button>
+      <button data-page="specTasks"><span class="ico">✓</span><span>Tarefas</span></button>
     </nav>
   </aside>
   <div class="footer-note">Seus registros ficam neste navegador quando o armazenamento local está disponível. O indicador no topo informa o estado do salvamento. Exporte backups regularmente; esta versão ainda não sincroniza dados entre dispositivos.</div>
@@ -822,6 +822,163 @@ function installV9UI(){
 
 installV8UI();
 pageGoHandlers();wire();installV9UI();selectedDate=inCycle(today())?today():cycleStart();viewWeek=cycleWeek(selectedDate);renderAll();if(!data.profile.setupCompleted)startOnboarding();checkMotivationSchedule();setInterval(checkMotivationSchedule,15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkMotivationSchedule()});
+})();
+</script>
+<script>
+(()=>{ 'use strict';
+const SK='meuProximoEuSpecV1';
+let S; try{S=JSON.parse(localStorage.getItem(SK))||{}}catch(e){S={}}
+S.cycleGoals=S.cycleGoals||[];S.plans=S.plans||[];S.tasks=S.tasks||[];
+const saveS=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const core=()=>{try{return JSON.parse(localStorage.getItem('meuProximoEuV9'))||{}}catch(e){return{}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c,12)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=iso(new Date());
+const fmt=s=>pd(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','');
+const mon=s=>pd(s).toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+function planStart(){const c=core();return c.profile?.planStartDate||c.cycle?.startDate||today}
+function cycleRange(i){const st=addD(planStart(),i*84);return{start:st,end:addD(st,83)}}
+function curCycleIdx(){const d=Math.floor((pd(today)-pd(planStart()))/86400000);return Math.max(0,Math.min(3,Math.floor(d/84)))}
+function curWeek(){const r=cycleRange(curCycleIdx());const d=Math.floor((pd(today)-pd(r.start))/86400000);return Math.max(1,Math.min(12,Math.floor(d/7)+1))}
+let selGoal=null,selCycle=curCycleIdx();
+const AREAS=['Trabalho','Pessoal','Financeira','Saúde','Estudos','Casa','Família','Outra'];
+const MOTIV=['Você não precisa de um dia perfeito. Precisa de um passo honesto hoje.','Constância vence intensidade: faça o de hoje, do tamanho que der.','Quem você quer ser está olhando o que você faz agora. Faça valer.','Não negocie com o adiamento. Comece pequeno, comece agora.','Cada tarefa feita é prova de que você cumpre o que promete para si.'];
+function taskDue(t,date){
+ if(date<t.startDate)return false;
+ if(t.until==='cycle'&&date>cycleRange(curCycleIdx()).end)return false;
+ if(t.recurrence==='once')return date===t.startDate;
+ if(t.recurrence==='weekdays')return (t.days||[]).includes(pd(date).getDay());
+ if(t.recurrence==='everyN'){const diff=Math.round((pd(date)-pd(t.startDate))/86400000);return diff>=0&&diff%(t.n||2)===0}
+ return false}
+function weekTasks(ci,w){const r=cycleRange(ci),st=addD(r.start,(w-1)*7);let out=[];for(let i=0;i<7;i++){const d=addD(st,i);S.tasks.forEach(t=>{if(taskDue(t,d))out.push({t,date:d,done:(t.doneDates||[]).includes(d)})})}return out}
+function weekPct(ci,w){const a=weekTasks(ci,w);const plans=S.plans.filter(p=>p.cycleIndex===ci&&p.week===w);const tot=a.length+plans.length;if(!tot)return null;const done=a.filter(x=>x.done).length+plans.filter(p=>p.done).length;return Math.round(done/tot*100)}
+function weekMsg(p){if(p===null)return'Planeje esta semana e comece pelo primeiro passo.';if(p>=100)return'Semana perfeita! Você fez tudo que prometeu. É assim que a nova você se constrói.';if(p>=80)return'Você está vencendo a semana. Continue, falta pouco para fechar com chave de ouro.';if(p>=50)return'Você já passou da metade. Não pare agora: o próximo passo conta em dobro.';if(p>0)return'Você começou, e começar é o mais difícil. Um passo de cada vez, sem desistir.';return MOTIV[pd(today).getDate()%MOTIV.length]}
+function cgPct(g){const plans=S.plans.filter(p=>p.cycleGoalId===g.id);const tasks=S.tasks.filter(t=>plans.some(p=>p.id===t.planId));let tot=plans.length+tasks.length,done=plans.filter(p=>p.done).length+tasks.filter(t=>(t.doneDates||[]).length).length;if(g.done)return 100;return tot?Math.round(done/tot*100):0}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));document.querySelectorAll('#navigation button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function mkPage(id,html){if($( 'page-'+id))return;const sec=document.createElement('section');sec.className='page';sec.id='page-'+id;sec.innerHTML=html;document.querySelector('.main').appendChild(sec)}
+const css=document.createElement('style');css.textContent=`
+.spec-card{background:var(--card,#fff);border:1px solid var(--line,#e6e2f5);border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
+.spec-bar{height:9px;background:#eeeafd;border-radius:99px;overflow:hidden;margin:8px 0}.spec-bar span{display:block;height:100%;background:#5B5FF0}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.spec-form{display:grid;gap:8px;margin:10px 0}.spec-form input,.spec-form select{padding:10px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit;width:100%}
+.spec-days{display:flex;gap:6px;flex-wrap:wrap}.spec-days label{border:1px solid #ccc;border-radius:99px;padding:5px 10px;font-size:12px}
+.prio-max{font-size:15px;font-weight:700}.prio-med{font-size:13px}.prio-min{font-size:11px;color:#777}
+.spec-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.spec-day{border:1px solid var(--line,#e6e2f5);border-radius:12px;padding:7px;min-height:74px}
+.spec-list a{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line,#eee);color:inherit;text-decoration:none;font-weight:600}
+`;document.head.appendChild(css);
+mkPage('specGoal','<div id="specGoalBody"></div>');
+mkPage('specCycle','<div id="specCycleBody"></div>');
+mkPage('specPlans','<div id="specPlansBody"></div>');
+mkPage('specTasks','<div id="specTasksBody"></div>');
+function renderGoal(){
+ const c=core(),g=(c.annualGoals||[]).find(x=>x.id===selGoal)||(c.annualGoals||[])[0];
+ if(!g){$('specGoalBody').innerHTML='<div class="empty">Cadastre uma meta anual primeiro.</div>';return}
+ selGoal=g.id;
+ $('specGoalBody').innerHTML=`<button class="btn ghost small" data-spec-go="yearGoals">← Minhas metas</button><h2>${esc(g.title)}</h2><p>${esc(g.targetDescription||g.description||'')}</p>
+ <div class="spec-grid">${[0,1,2,3].map(i=>{const r=cycleRange(i);const goals=S.cycleGoals.filter(x=>x.annualGoalId===g.id&&x.cycleIndex===i);return `<div class="spec-card" data-spec-cycle="${i}"><b>Ciclo ${i+1}</b><div>${mon(r.start)} – ${mon(r.end)}</div><small>${fmt(r.start)} a ${fmt(r.end)} · ${goals.length} meta(s) do ciclo</small></div>`}).join('')}</div>`;
+ bind();}
+function renderCycle(){
+ const c=core(),g=(c.annualGoals||[]).find(x=>x.id===selGoal);const r=cycleRange(selCycle);
+ const goals=S.cycleGoals.filter(x=>x.cycleIndex===selCycle&&(!selGoal||x.annualGoalId===selGoal));
+ $('specCycleBody').innerHTML=`<button class="btn ghost small" data-spec-go="specGoal">← ${g?esc(g.title):'Meta anual'}</button>
+ <h2>Ciclo ${selCycle+1} · ${mon(r.start)} – ${mon(r.end)}</h2><p>${fmt(r.start)} a ${fmt(r.end)}</p>
+ <h3>Semanas</h3><div class="spec-grid">${Array.from({length:12},(_,i)=>{const w=i+1,st=addD(r.start,i*7),p=weekPct(selCycle,w);return `<div class="spec-card"><b>Semana ${w}</b><div><small>${fmt(st)} a ${fmt(addD(st,6))}</small></div><div class="spec-bar"><span style="width:${p||0}%"></span></div><b>${p===null?'—':p+'%'}</b><div><small>${weekMsg(p)}</small></div></div>`}).join('')}</div>
+ <h3>Metas deste ciclo</h3>${goals.map(x=>`<div class="spec-card"><b>${esc(x.title)}</b> <small>dificuldade ${esc(x.difficulty)}</small><div class="spec-bar"><span style="width:${cgPct(x)}%"></span></div><b>${cgPct(x)}%</b> <label><input type="checkbox" data-cg-done="${x.id}" ${x.done?'checked':''}> concluída</label></div>`).join('')||'<p>Nenhuma meta neste ciclo ainda.</p>'}
+ <form class="spec-form" id="cgForm"><input name="title" required placeholder="Nova meta do ciclo (ex.: manter a constância)"><select name="difficulty"><option>baixa</option><option selected>média</option><option>alta</option></select><button class="btn">＋ Adicionar meta do ciclo</button></form>
+ <div class="plan-subnav"><button type="button" data-spec-go="specPlans">Plano de ação</button><button type="button" data-spec-go="specTasks">Tarefas</button></div>`;
+ $('cgForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.cycleGoals.push({id:uid(),annualGoalId:selGoal,cycleIndex:selCycle,title:f.get('title'),difficulty:f.get('difficulty'),done:false});saveS();renderCycle();renderHomeSpec()};
+ bind();}
+function renderPlans(){
+ const w=curWeek();
+ $('specPlansBody').innerHTML=`<button class="btn ghost small" data-spec-go="cyclePlan">← Meu plano</button><h2>Plano de ação</h2><p>O que fazer para alcançar cada meta do ciclo.</p>
+ ${S.plans.map(p=>{const g=S.cycleGoals.find(x=>x.id===p.cycleGoalId);return `<div class="spec-card"><label><input type="checkbox" data-plan-done="${p.id}" ${p.done?'checked':''}> <b>${esc(p.title)}</b></label><div><small>${g?esc(g.title):''} · semana ${p.week} · ${esc(p.area)}</small></div></div>`}).join('')||'<p>Nenhum plano ainda.</p>'}
+ <form class="spec-form" id="planForm"><input name="title" required placeholder="Novo plano de ação"><select name="cycleGoalId">${S.cycleGoals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><label>Semana <input name="week" type="number" min="1" max="12" value="${w}"></label><select name="area">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select><button class="btn">＋ Adicionar plano</button></form>`;
+ $('planForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(!f.get('cycleGoalId')){alert('Cadastre uma meta do ciclo primeiro.');return}S.plans.push({id:uid(),cycleGoalId:f.get('cycleGoalId'),title:f.get('title'),week:+f.get('week'),area:f.get('area'),cycleIndex:curCycleIdx(),done:false});saveS();renderPlans();renderHomeSpec()};
+ bind();}
+function renderTasks(){
+ $('specTasksBody').innerHTML=`<h2>Tarefas</h2><p>As tarefinhas do dia, ligadas ao plano de ação.</p>
+ ${S.tasks.map(t=>{const due=taskDue(t,today),done=(t.doneDates||[]).includes(today);const plan=S.plans.find(p=>p.id===t.planId);return `<div class="spec-card"><label><input type="checkbox" data-task-done="${t.id}" ${done?'checked':''}> <b class="prio-${t.priority}">${esc(t.title)}</b></label><div><small>${t.time||''} · ${esc(t.area)} · dificuldade ${esc(t.difficulty)} · ${plan?esc(plan.title):''} ${due?'· hoje':''}</small></div></div>`}).join('')||'<p>Nenhuma tarefa ainda.</p>'}
+ <form class="spec-form" id="taskForm"><input name="title" required placeholder="Nova tarefa (ex.: gerar 25 vídeos)">
+ <select name="planId"><option value="">Sem plano</option>${S.plans.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select>
+ <label>Horário <input name="time" type="time"></label>
+ <select name="area">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select>
+ <select name="difficulty"><option>baixa</option><option selected>média</option><option>alta</option></select>
+ <select name="priority"><option value="max">prioridade máxima</option><option value="med" selected>prioridade média</option><option value="min">prioridade mínima</option></select>
+ <label>Começa em <input name="startDate" type="date" value="${today}"></label>
+ <select name="recurrence"><option value="once">só neste dia</option><option value="weekdays">dias da semana</option><option value="everyN">a cada N dias</option></select>
+ <div class="spec-days">${['dom','seg','ter','qua','qui','sex','sáb'].map((d,i)=>`<label><input type="checkbox" name="day" value="${i}"> ${d}</label>`).join('')}</div>
+ <label>A cada <input name="n" type="number" min="2" value="2"> dias</label>
+ <select name="until"><option value="cycle">até o fim do ciclo</option><option value="continue">continuar por mais ciclos</option></select>
+ <button class="btn">＋ Adicionar tarefa</button></form>`;
+ $('taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.tasks.push({id:uid(),title:f.get('title'),planId:f.get('planId'),time:f.get('time'),area:f.get('area'),difficulty:f.get('difficulty'),priority:f.get('priority'),startDate:f.get('startDate')||today,recurrence:f.get('recurrence'),days:f.getAll('day').map(Number),n:+f.get('n')||2,until:f.get('until'),doneDates:[]});saveS();renderTasks();renderHomeSpec()};
+ bind();}
+function trophies(){
+ const out=[];
+ for(let ci=0;ci<4;ci++)for(let w=1;w<=12;w++){const p=weekPct(ci,w);if(p!==null&&p>=80)out.push({icon:'⭐',title:`Semana ${w} do ciclo ${ci+1}`,desc:p+'% de execução'})}
+ S.plans.filter(p=>p.done).forEach(p=>out.push({icon:'🎯',title:'Plano concluído: '+p.title,desc:'Plano de ação'}));
+ S.cycleGoals.filter(g=>g.done||cgPct(g)>=100).forEach(g=>out.push({icon:'🏅',title:'Meta do ciclo: '+g.title,desc:'Meta de ciclo alcançada'}));
+ const c=core();(c.annualGoals||[]).forEach(g=>{const goals=S.cycleGoals.filter(x=>x.annualGoalId===g.id);if(goals.length&&goals.every(x=>x.done||cgPct(x)>=100))out.push({icon:'👑',title:'Meta anual: '+g.title,desc:'Todas as metas de ciclo concluídas'})});
+ for(let ci=0;ci<4;ci++){const ps=Array.from({length:12},(_,i)=>weekPct(ci,i+1)).filter(x=>x!==null);if(ps.length===12&&ps.every(p=>p>=80))out.push({icon:'🏆',title:`Ciclo ${ci+1} consistente`,desc:'12 semanas acima de 80%'})}
+ return out}
+function renderHomeSpec(){
+ const home=$('page-home');if(!home)return;
+ let host=$('specHome');if(!host){host=document.createElement('section');host.id='specHome';host.className='panel home-panel';const grid=home.querySelector('.dashboard-grid .stack');(grid||home).appendChild(host)}
+ const ci=curCycleIdx(),w=curWeek(),goals=S.cycleGoals.filter(g=>g.cycleIndex===ci);
+ const plans=S.plans.filter(p=>p.cycleIndex===ci&&p.week===w);
+ const r=cycleRange(ci),st=addD(r.start,(w-1)*7);
+ host.innerHTML=`<h3>Meta do ciclo</h3>${goals.map(g=>`<div class="spec-card" data-spec-cycle="${ci}"><b>${esc(g.title)}</b><div class="spec-bar"><span style="width:${cgPct(g)}%"></span></div><b>${cgPct(g)}%</b> <small>até o fim do ciclo ${ci+1}</small></div>`).join('')||'<p>Cadastre a meta deste ciclo tocando na sua meta anual.</p>'}
+ <h3>Para esta semana, seu plano de ação é:</h3>${plans.map(p=>`<label style="display:block;padding:6px 0"><input type="checkbox" data-plan-done="${p.id}" ${p.done?'checked':''}> ${esc(p.title)}</label>`).join('')||'<p>Nenhum plano para esta semana ainda.</p>'}
+ <h3>Minha semana</h3><div class="spec-week">${Array.from({length:7},(_,i)=>{const d=addD(st,i);const ts=S.tasks.filter(t=>taskDue(t,d));return `<div class="spec-day"><b>${['dom','seg','ter','qua','qui','sex','sáb'][pd(d).getDay()]} ${pd(d).getDate()}</b>${ts.map(t=>`<div class="prio-${t.priority}">${(t.doneDates||[]).includes(d)?'✓ ':''}${esc(t.title)}</div>`).join('')}</div>`}).join('')}</div>
+ <p><b>${MOTIV[pd(today).getDate()%MOTIV.length]}</b></p>`;
+ // Meu dia: tarefas de hoje dentro do bloco
+ const tt=$('todayTasks');
+ if(tt&&!$('specToday')){const div=document.createElement('div');div.id='specToday';tt.after(div)}
+ const sd=$('specToday');if(sd){const ts=S.tasks.filter(t=>taskDue(t,today)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+  sd.innerHTML=ts.map(t=>`<div class="task ${(t.doneDates||[]).includes(today)?'done':''}"><input type="checkbox" data-task-done="${t.id}" ${(t.doneDates||[]).includes(today)?'checked':''}><div class="task-info"><div class="task-title prio-${t.priority}">${esc(t.title)}</div><div class="task-sub">${t.time||''} · ${esc(t.area)} · tarefa do plano de ação</div></div></div>`).join('')}
+ bind();}
+function renderSettingsSpec(){
+ const page=$('page-settings');if(!page||$('specSettingsList'))return;
+ const div=document.createElement('section');div.className='panel';div.id='specSettingsList';
+ div.innerHTML=`<h3>Configurações</h3><div class="spec-list">
+ <a href="#" data-spec-scroll="profileName">Meu perfil <span>›</span></a>
+ <a href="#" data-spec-go="trophies">Meus troféus <span>›</span></a>
+ <a href="#" data-spec-scroll="profileName">Personalização <span>›</span></a>
+ <a href="#" data-spec-scroll="enableCelebrationNotifications">Notificações <span>›</span></a>
+ <a href="#" data-spec-scroll="replayIntroBtn">Rever introdução <span>›</span></a>
+ <a href="#" data-spec-scroll="customQuestions">Perguntas de personalização <span>›</span></a>
+ <a href="#" data-spec-scroll="exportBtn">Backup <span>›</span></a>
+ <a href="#" data-spec-scroll="resetAllBtn">Resetar tudo <span>›</span></a></div>
+ <h3>Meus troféus</h3><div id="specTrophies">${trophies().map(t=>`<div class="spec-card">${t.icon} <b>${esc(t.title)}</b><div><small>${esc(t.desc)}</small></div></div>`).join('')||'<p>Seus troféus de semana, ciclo, plano, meta do ciclo e meta anual aparecem aqui.</p>'}</div>`;
+ const head=page.querySelector('.pagehead');head.after(div);bind();}
+function bind(){
+ document.querySelectorAll('[data-spec-go]').forEach(b=>b.onclick=e=>{e.preventDefault();const p=b.dataset.specGo;if(p==='specPlans')renderPlans();if(p==='specTasks')renderTasks();if(p==='specGoal')renderGoal();showPage(p);if(p==='settings')renderSettingsSpec()});
+ document.querySelectorAll('[data-spec-cycle]').forEach(b=>b.onclick=()=>{selCycle=+b.dataset.specCycle;renderCycle();showPage('specCycle')});
+ document.querySelectorAll('[data-spec-scroll]').forEach(b=>b.onclick=e=>{e.preventDefault();const el=$(b.dataset.specScroll);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})});
+ document.querySelectorAll('[data-cg-done]').forEach(el=>el.onchange=()=>{const g=S.cycleGoals.find(x=>x.id===el.dataset.cgDone);g.done=el.checked;saveS();renderCycle();renderHomeSpec()});
+ document.querySelectorAll('[data-plan-done]').forEach(el=>el.onchange=()=>{const p=S.plans.find(x=>x.id===el.dataset.planDone);p.done=el.checked;saveS();renderHomeSpec();if($('page-specPlans').classList.contains('active'))renderPlans()});
+ document.querySelectorAll('[data-task-done]').forEach(el=>el.onchange=()=>{const t=S.tasks.find(x=>x.id===el.dataset.taskDone);t.doneDates=t.doneDates||[];if(el.checked){if(!t.doneDates.includes(today))t.doneDates.push(today)}else t.doneDates=t.doneDates.filter(d=>d!==today);saveS();renderHomeSpec();if($('page-specTasks').classList.contains('active'))renderTasks()});
+}
+// textos da home / evolução sem revisão escrita
+function polish(){
+ const h=$('homeHello');if(h)h.textContent='Já viu o que tem planejado pra hoje?';
+ const y=$('homeYearWindow');if(y)y.style.display='none';
+ document.querySelectorAll('#page-home .tiny, #page-home p, #page-home span, #page-home small').forEach(el=>{if(/revisão escrita|estrela semanal|nenhuma atividade planejada/i.test(el.textContent)&&el.children.length===0)el.textContent=el.textContent.replace(/· exige 85% \+ revisão escrita/g,'').replace(/, com revisão escrita[^.]*/g,'').replace(/Rotina e compromissos continuam editáveis e não alteram a estrela semanal\./g,'')});
+ const lock=$('weekPlanLockHost');if(lock)lock.style.display='none';
+ const det=$('weekSelectedDetail');if(det&&/Nenhuma ação planejada/.test(det.textContent))det.innerHTML='';
+}
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('#navigation [data-page="specTasks"]');if(nav){renderTasks();showPage('specTasks');return}
+ const card=e.target.closest('#yearGoalList .goalcard, #homeGoals .goalcard');
+ if(card&&!e.target.closest('button')){const cards=[...card.parentElement.children].filter(x=>x.classList.contains('goalcard'));const idx=cards.indexOf(card);const g=(core().annualGoals||[])[idx];if(g){selGoal=g.id;renderGoal();showPage('specGoal')}}
+ const gear=e.target.closest('#topSettings');if(gear)setTimeout(renderSettingsSpec,50);
+});
+new MutationObserver(()=>{polish();renderHomeSpec()}).observe($('page-home'),{childList:true,subtree:false});
+polish();renderHomeSpec();renderSettingsSpec();bind();
+setInterval(()=>{polish()},3000);
 })();
 </script>
 </body>
